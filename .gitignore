@@ -1,0 +1,30 @@
+# Node & build artifacts
+node_modules/
+coverage/
+dist/
+build/
+.tmp/
+tmp/
+
+# Local Chrome profile for E2E
+.chrome-e2e-profile/
+
+# IDE/editor
+.vscode/
+.idea/
+.history/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Secrets / keys / packaged extension
+*.pem
+*.crx
+
+# Env files
+.env
+.env.*

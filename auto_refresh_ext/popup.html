@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Auto Page Refresher</title>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 12px; min-width: 260px; }
+      h1 { font-size: 14px; margin: 0 0 8px; }
+      .row { margin: 8px 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+      .muted { color: #666; font-size: 12px; }
+      button { padding: 6px 10px; cursor: pointer; }
+      .value { font-weight: 600; }
+      a { text-decoration: none; color: #0a66c2; }
+    </style>
+  </head>
+  <body>
+    <h1>Auto Page Refresher</h1>
+
+    <!-- Общий тумблер. Если вырубаем — всё молчит -->
+    <div class="row">
+      <label for="masterEnabled">Включено</label>
+      <input type="checkbox" id="masterEnabled" />
+    </div>
+
+    <!-- Управление для текущей вкладки -->
+    <div style="border-top:1px solid #eee; margin:8px 0 12px;"></div>
+    <div id="tabSection">
+      <div class="row"><strong>Эта вкладка</strong></div>
+      <div class="row">
+        <label for="tabEnabled">Автообновление</label>
+        <input type="checkbox" id="tabEnabled" />
+      </div>
+      <div class="row">
+        <label>Интервал</label>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input type="number" id="tabInterval" min="1" value="5" style="width:80px;" />
+          <select id="tabUnit">
+            <option value="minutes">минут</option>
+            <option value="hours">часов</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <label for="tabBypass">Обходить кеш</label>
+        <input type="checkbox" id="tabBypass" />
+      </div>
+      <div class="row">
+        <span class="muted">Следующее:</span>
+        <span class="value" id="tabNext">—</span>
+      </div>
+      <div class="row">
+        <span class="muted">Через:</span>
+        <span class="value" id="tabCountdown">—</span>
+      </div>
+      <div class="row" style="justify-content:flex-start; gap:8px;">
+        <button id="tabRefreshNow">Обновить вкладку</button>
+      </div>
+    </div>
+
+    <!-- Список сайтов: рисуется из JS, каждый со своим таймером -->
+    <div id="tasksList"></div>
+
+    <div class="row" style="justify-content: flex-start; gap: 8px;">
+      <button id="refreshAll">Обновить всё</button>
+      <button id="openOptions">Настройки</button>
+    </div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

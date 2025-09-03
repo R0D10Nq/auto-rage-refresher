@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Page Refresher",
+  "version": "1.0.0",
+  "description": "Auto-refresh selected pages (e.g., hh.ru resumes) at a configurable interval.",
+  "permissions": ["alarms", "storage", "tabs"],
+  "host_permissions": [
+    "https://hh.ru/*"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Auto Page Refresher",
+    "default_popup": "popup.html"
+  },
+  "options_page": "options.html"
+}

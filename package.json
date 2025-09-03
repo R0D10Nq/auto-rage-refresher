@@ -1,0 +1,25 @@
+{
+  "name": "auto-page-refresher-e2e",
+  "private": true,
+  "version": "0.1.0",
+  "description": "E2E tests for Auto Page Refresher Chrome MV3 extension",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/R0D10Nq/auto-rage-refresher.git"
+  },
+  "homepage": "https://github.com/R0D10Nq/auto-rage-refresher#readme",
+  "bugs": {
+    "url": "https://github.com/R0D10Nq/auto-rage-refresher/issues"
+  },
+  "scripts": {
+    "test:e2e": "node tests/e2e.js"
+  },
+  "devDependencies": {
+    "chrome-launcher": "^0.15.2",
+    "puppeteer-core": "^22.7.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
